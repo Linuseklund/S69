@@ -1,0 +1,104 @@
+S69 – installerbar app
+
+Mappen är en färdig webbapp. Lägg upp den på en webbadress så kan vem som helst öppna
+den och installera den som en app i mobilen eller datorn. Den fungerar offline efter
+första besöket.
+
+1. LÄGG UPP DEN (gratis, ca 2 minuter)
+   Enklast: Netlify Drop
+   - Gå till https://app.netlify.com/drop
+   - Dra in hela mappen "sylt-app"
+   - Du får en adress, t.ex. https://sylt-xyz.netlify.app
+   - Skapa ett gratiskonto om du vill behålla adressen och kunna byta namn på den.
+
+   Alternativ: GitHub Pages, Cloudflare Pages eller ditt eget webbhotell.
+   Adressen måste vara https, annars fungerar inte offline-läget och installationen.
+
+2. DELA ADRESSEN
+   Enklast: tryck på "dela S69" uppe i högra hörnet i appen. Då öppnas
+   telefonens delningsmeny med appens adress.
+   Skicka länken till vem du vill. Ingen behöver konto eller ladda ner något.
+
+3. INSTALLERA SOM APP
+   iPhone/iPad (Safari): Dela-knappen → "Lägg till på hemskärmen"
+   Android (Chrome):     menyn ⋮ → "Installera app"
+   Mac/PC (Chrome/Edge): installationsikonen till höger i adressfältet
+
+UPPDATERA
+   Byt ut index.html och dra in mappen på samma Netlify-sida igen.
+   Höj gärna VERSION i sw.js (t.ex. silt-duo-v2) så att alla får den nya versionen direkt.
+
+SEKVENSER
+   - Varje projekt har åtta sekvenser (1–8). Tryck på en siffra för att byta.
+     När det spelar sker bytet på nästa takt.
+   - "kopiera" och sedan en siffra kopierar sekvensen du står på dit.
+   - "kedja" spelar flera sekvenser i följd. Stå på en sekvens och tryck
+     "lägg till" för att lägga den sist i kedjan.
+
+LIVE-INSPELNING
+   - Tryck på den runda REC-knappen bredvid play och sedan play.
+   - Allt du spelar på pads, tangentbord eller skärmens klaviatur läggs i
+     mönstret i den sekvens du står på, rättat till närmaste 16-del.
+   - Håller du en ton längre blir den bunden (slide på basen).
+   - "kvantisering" väljer rutnät: 1/4, 1/8 eller 1/16. Det du spelar in fäster
+     vid rutnätet. "kvantisera" rättar mönstret för instrumentet på fliken du står på.
+   - "klick" slår på eller av metronomen, "ångra tagning" tar bort det du
+     spelade in sedan du tryckte play.
+
+TANGENTBORD (dator)
+   - Bas och mono: A S D F G H J K = vita tangenter, W E T Y U = svarta.
+     Z/X byter oktav, Shift = accent. På basen glider tonen om du håller en
+     tangent och trycker nästa (303-slide). I läget "sätt steg" skrivs tonerna
+     in i sequencern, i "spela live" spelar du bara.
+   - 909, 808, linn och sampler: 1 2 3 4 / Q W E R / A S D F / Z X C V.
+     Shift = accent.
+   - Mellanslag startar och stoppar.
+
+SAMPLER
+   - Fliken "sampler": tryck "ladda ljud" eller dra in en ljudfil (upp till 30 s).
+   - "spela in" spelar in med mikrofonen (första gången frågar telefonen om lov).
+     Tystnad i början och slutet klipps bort. Använd hörlurar om musiken spelar samtidigt.
+   - Chopa: dela lika i 4/8/16, "hitta slag", eller tryck i vågformen för egna snitt.
+     Dra ett snitt för att flytta det, dubbeltryck för att ta bort det.
+   - Zooma i vågformen: nyp med två fingrar, eller Ctrl + scroll på datorn. Knapparna
+     −/+/hela/slice zoomar också, och översiktsremsan under visar var du är.
+   - ◀ ▶ finjusterar valt snitt. "zero snap" lägger snitten på nollgenomgångar så att
+     de inte klickar. Snittet spelas upp när du släpper det.
+   - "mapp" visar alla dina samplingar. Lyssna, använd i andra projekt, byt namn eller
+     ta bort. Mappen synkas med ditt konto i claude.ai-versionen.
+   - Spela padsen med tangentbordet: 1 2 3 4 / Q W E R / A S D F / Z X C V.
+   - Varje snitt hamnar på en pad (4×4). Läge per pad: en gång, gate eller loop,
+     plus baklänges, tune och längd.
+   - Tempo-synk låter loopen följa projektets tempo. "anpassa tempot" sätter
+     projektets tempo efter loopen.
+   - Ljudet sparas på enheten och följer med när du exporterar projektet, men inte
+     i delade länkar.
+
+PAD (kaosplatta)
+   - Fliken "pad" lägger effekter på hela mixen medan du drar fingret över plattan.
+   - Välj effekt: filter, repeat, crush, flanger, gate eller pitch.
+   - "hold" låter effekten ligga kvar när du släpper, även på andra flikar.
+   - Under "styr" väljer du vad plattan påverkar: alla, eller ett eller flera av
+     bas, 909, 808, linn, mono och eko.
+
+KOMP (kompressor)
+   - Slå på med "komp på" eller välj ett läge: lim, punch, parallell eller pump.
+   - Under "komprimera" väljer du vad som ska komprimeras.
+   - Sidokedjan kan lyssna på bastrumman från 909, 808 eller linn så att resten
+     pumpar i takt. Det fungerar även om den trummaskinen är nervriden.
+
+PROJEKT
+   - Tryck "spara" för att spara låten som ett projekt. Byt projekt i listan.
+   - Under "hantera" kan du döpa om, kopiera och ta bort projekt.
+   - "dela" skapar en länk till projektet. På mobilen öppnas delningsmenyn,
+     annars kopieras länken. Den som öppnar länken får en egen kopia.
+   - "exportera" laddar ner projektet som en .silt.json-fil. Skicka den till någon
+     eller till din andra enhet och öppna den med "importera fil".
+
+TÄNK PÅ
+   - Projekten sparas i varje användares egen webbläsare. Exportera dem om du vill
+     ha en säkerhetskopia eller flytta dem.
+   - Ljudet hörs även när iPhone står på ljudlöst.
+   - AirPlay: tryck på AirPlay-knappen bredvid REC, eller välj högtalare i
+     Kontrollcenter. AirPlay har ungefär 2 sekunders fördröjning, så spela live
+     med telefonens högtalare eller hörlurar.

@@ -1,0 +1,68 @@
+import re, os
+SRC=os.path.dirname(os.path.abspath(__file__));ROOT=os.path.dirname(SRC);WEB=os.path.join(ROOT,'web');os.makedirs(os.path.join(ROOT,'build'),exist_ok=True)
+def eng(path,start,end):
+    s=open(path).read();js=re.search(r'<script>(.*)</script>',s,re.S).group(1)
+    return js[js.index(start):js.index(end)].rstrip()
+def rep(s,a,b):
+    assert s.count(a)==1,a;return s.replace(a,b)
+acid=eng(os.path.join(SRC,'acid-engine.html'),'class AcidEngine','/* ---------- Gränssnitt')
+drum=eng(os.path.join(SRC,'drum909-engine.html'),'class DrumEngine','/* ---------- Gränssnitt')
+acid=rep(acid,"play(){this.playing=true;this.step=-1;this.left=0;this.prevSlide=false;}","play(){this.playing=true;this.step=-1;this.left=0;this.prevSlide=false;this.tick=0;}")
+acid=rep(acid,"(this.step%2===0?sh:1-sh)","((this.tick=(this.tick||0)+1)%2===1?sh:1-sh)")
+acid=rep(acid,"adv(){","adv(){if(this.nextPat&&(this.tick||0)%16===0){this.pat=this.nextPat.v;this.len=this.nextPat.len;this.nextPat=null;this.step=-1;}")
+acid=rep(acid,"else if(m.t==='pat'){this.pat=m.v;this.len=m.len;}","else if(m.t==='pat'){this.pat=m.v;this.len=m.len;}\n    else if(m.t==='next')this.nextPat={v:m.v,len:m.len};")
+acid=rep(acid,"stop(){this.playing=false;","stop(){this.playing=false;this.nextPat=null;")
+acid=rep(acid,"else if(m.t==='pat'){this.pat=m.v;this.len=m.len;}","else if(m.t==='pat'){this.pat=m.v;this.len=m.len;}\n    else if(m.t==='skip')(this.skip=this.skip||{})[m.i]=1;")
+acid=rep(acid,"    if(s.on){","    if(this.skip&&this.skip[this.step]){delete this.skip[this.step];}\n    else if(s.on){")
+acid=rep(acid,"else if(m.t==='pv')this.preview(m.v);","else if(m.t==='pv')this.preview(m.v);\n    else if(m.t==='on')this.liveOn(m.n,m.acc);\n    else if(m.t==='off')this.liveOff(m.n);")
+acid=rep(acid,"  play(){this.playing=true;","  liveOn(v,acc){this.live=this.live||[];const leg=this.live.length>0&&this.gate;this.live=this.live.filter(x=>x!==v);this.live.push(v);this.pv=0;this.lt=this.pitch({n:v,up:0,down:0});if(!leg){this.lp=this.lt;this.trig(acc);}this.gate=true;}\n  liveOff(v){this.live=(this.live||[]).filter(x=>x!==v);if(this.live.length)this.lt=this.pitch({n:this.live[this.live.length-1],up:0,down:0});else this.gate=false;}\n  play(){this.playing=true;")
+drum=rep(drum,"else if(m.t==='pat')this.pat=m.v;","else if(m.t==='pat')this.pat=m.v;\n    else if(m.t==='next')this.nextPat=m.v;")
+drum=rep(drum,"else if(m.t==='next')this.nextPat=m.v;","else if(m.t==='next')this.nextPat=m.v;\n    else if(m.t==='skip')(this.skip=this.skip||{})[(m.ins||'')+m.i]=1;")
+drum=rep(drum,"for(const k in this.v){if(this.pat[k]&&this.pat[k][i]){this.trig(k,vel);hits.push(k);}}","for(const k in this.v){if(this.pat[k]&&this.pat[k][i]){if(this.skip&&this.skip[k+i]){delete this.skip[k+i];continue;}this.trig(k,vel);hits.push(k);}}")
+drum=rep(drum,"else if(m.t==='stop')this.playing=false;","else if(m.t==='stop'){this.playing=false;this.nextPat=null;}")
+drum=rep(drum,"adv(){\n    this.step=(this.step+1)%16;","adv(){\n    if(this.nextPat&&(this.step===15||this.step<0)){this.pat=this.nextPat;this.nextPat=null;}\n    this.step=(this.step+1)%16;")
+drum=rep(drum,"process(out,n){","process(out,n,kb){")
+drum=rep(drum,"else if(m.t==='play'){this.playing=true;this.step=-1;this.left=0;}","else if(m.t==='play'){this.playing=true;this.step=-1;const o=Math.round((this.g.offs||0)*this.sr/1000);this.left=Math.max(0,o);this.shift=o>0?o:0;}")
+drum=rep(drum,"if(this.playing){if(this.left<=0)this.adv();this.left--;}","if(this.playing){if(this.left<=0)this.adv();if(this.step>=0){const o=Math.round((this.g.offs||0)*this.sr/1000);if(o!==this.shift){this.left+=o-(this.shift||0);this.shift=o;}}this.left--;}")
+drum=rep(drum,"      const nz=this.rnd();let mix=0;","      if(kb)kb[i]=0;const nz=this.rnd();let mix=0;")
+drum=rep(drum,"mix+=this.th(s*1.6)*bd.vel*bdL*1.5;if(bd.env<1e-4)bd.on=false;","{const kv=this.th(s*1.6)*bd.vel*bdL*1.5;mix+=kv;if(kb)kb[i]=kv;}if(bd.env<1e-4)bd.on=false;")
+def _r(src,a,b):
+    assert src.count(a)==1,a;return src.replace(a,b)
+drum=_r(drum,"else if(m.t==='play'){this.playing=true;this.step=-1;const o=Math.round((this.g.offs||0)*this.sr/1000);this.left=Math.max(0,o);this.shift=o>0?o:0;}","else if(m.t==='play'){this.playing=true;this.step=-1;this.t=0;this.nextT=0;this.q=[];this.lead=Math.round(.075*this.sr);}")
+drum=_r(drum,"if(this.playing){if(this.left<=0)this.adv();if(this.step>=0){const o=Math.round((this.g.offs||0)*this.sr/1000);if(o!==this.shift){this.left+=o-(this.shift||0);this.shift=o;}}this.left--;}","if(this.playing){while(this.t>=this.nextT+this.gS()-this.lead)this.adv();const Q=this.q;if(Q.length){for(let j=0;j<Q.length;j++){const e=Q[j];if(e.t<=this.t){Q.splice(j--,1);this.trig(e.k,e.vel,e.len);}}}this.t++;}")
+drum=_r(drum,"this.left=this.sr*60/this.g.bpm/2*(i%2===0?sh:1-sh);","const T0=this.nextT;this.left=this.sr*60/this.g.bpm/2*(i%2===0?sh:1-sh);this.nextT+=this.left;")
+drum=_r(drum,"if(this.onStep)this.onStep(i,hits);","if(this.onStep)this.onStep(i,hits,(T0+this.gS()-this.t)/this.sr*1000);")
+drum=_r(drum,"if(this.skip&&this.skip[k+i]){delete this.skip[k+i];continue;}this.trig(k,vel);hits.push(k);","if(this.skip&&this.skip[k+i]){delete this.skip[k+i];continue;}this.enq(k,vel,T0,this.left);hits.push(k);")
+drum=_r(drum,"  trig(k,vel){","  gS(){return Math.round((this.g.offs||0)*this.sr/1000);}\n  enq(k,vel,T0,len){const n=this.ins[k]&&this.ins[k].nudge;const o=Math.round(((this.g.offs||0)+(typeof n==='number'?(n-.5)*60:0))*this.sr/1000);this.q.push({t:T0+o,k,vel,len});}\n  trig(k,vel){")
+drum=_r(drum,"else if(m.t==='skip')(this.skip=this.skip||{})[(m.ins||'')+m.i]=1;","else if(m.t==='skip'){if(!(this.q&&this.step===m.i))(this.skip=this.skip||{})[(m.ins||'')+m.i]=1;}")
+t=open(os.path.join(SRC,'template.html')).read().replace('%%ACID%%',acid).replace('%%DRUM%%',drum)
+assert '%%' not in t
+
+def _post(t):
+    def R(a,b,n):
+        nonlocal t
+        assert t.count(a)==n,(t.count(a),a[:90]);t=t.replace(a,b)
+    R("this.step=(this.step+1)%16;const i=this.step,sh=","this.step=(this.step+1)%16;this.cnt=(this.cnt==null?-1:this.cnt)+1;const i=this.step,C=this.cnt,LN=this.lens||{},sh=",5)
+    R("if(this.pat[k]&&this.pat[k][i]){if(this.skip&&this.skip[k+i]){delete this.skip[k+i];continue;}","const r=this.pat[k],li=LN[k]>0&&LN[k]!==16?C%LN[k]:i,pv0=r&&r[li],vl=pv0?Math.min(3,Math.floor((pv0+1e-6)/72)):0,cd=pv0?Math.min(8,Math.floor((pv0-72*vl+1e-6)/8)):0,pv=pv0?pv0-72*vl-8*cd:0,rt=pv?Math.min(4,1+Math.floor((pv-1e-4)/2)):1,pp=pv?pv-2*(rt-1):0;if(pv&&this.cok(cd,C,LN[k]||16)&&(pp>=1||Math.random()<pp)){if(this.skip&&this.skip[k+li]){delete this.skip[k+li];continue;}",4)
+    R("if(this.pat[id]&&this.pat[id][i]){if(this.skip&&this.skip[id+i]){delete this.skip[id+i];continue;}","const r=this.pat[id],li=LN[id]>0&&LN[id]!==16?C%LN[id]:i,pv0=r&&r[li],vl=pv0?Math.min(3,Math.floor((pv0+1e-6)/72)):0,cd=pv0?Math.min(8,Math.floor((pv0-72*vl+1e-6)/8)):0,pv=pv0?pv0-72*vl-8*cd:0,rt=pv?Math.min(4,1+Math.floor((pv-1e-4)/2)):1,pp=pv?pv-2*(rt-1):0;if(pv&&this.cok(cd,C,LN[id]||16)&&(pp>=1||Math.random()<pp)){if(this.skip&&this.skip[id+li]){delete this.skip[id+li];continue;}",1)
+    R("if(this.onStep)this.onStep(i,hits,(T0+this.gS()-this.t)/this.sr*1000);","if(this.onStep)this.onStep(i,hits,(T0+this.gS()-this.t)/this.sr*1000,C);",5)
+    R("else if(m.t==='play'){this.playing=true;this.step=-1;this.t=0;","else if(m.t==='play'){this.playing=true;this.step=-1;this.cnt=-1;this.t=0;",5)
+    R("else if(m.t==='pat')this.pat=m.v;","else if(m.t==='pat')this.pat=m.v;\n    else if(m.t==='lens')this.lens=m.v;",6)
+    R("this.enq(k,vel,T0,this.left);hits.push(k);","{const vv=vel*[1,.72,.5,.3][vl];for(let q=0;q<rt;q++)this.enq(k,q?vv*.8:vv,T0+Math.round(q*this.left/rt),this.left/rt);}hits.push(k);",4)
+    R("this.enq(id,vel,T0,this.left);hits.push(id);","{const vv=vel*[1,.72,.5,.3][vl];for(let q=0;q<rt;q++)this.enq(id,q?vv*.8:vv,T0+Math.round(q*this.left/rt),this.left/rt);}hits.push(id);",1)
+    R("  gS(){return Math.round((this.g.offs||0)*this.sr/1000);}","  gS(){return Math.round((this.g.offs||0)*this.sr/1000);}\n  cok(cd,C,L){if(!cd)return true;const it=Math.floor(C/L);switch(cd){case 1:return it%2===0;case 2:return it%2===1;case 3:return it%4===0;case 4:return it%4===1;case 5:return it%4===2;case 6:return it%4===3;case 7:return !!this.g.fill;case 8:return !this.g.fill;}return true;}",5)
+    R("const o=Math.round(((this.g.offs||0)+(typeof n==='number'?(n-.5)*60:0))*this.sr/1000);this.q.push({t:T0+o,k,vel,len});","const h=this.g.hum||0,o=Math.round(((this.g.offs||0)+(typeof n==='number'?(n-.5)*60:0)+(h?(Math.random()*2-1)*h*14:0))*this.sr/1000);this.q.push({t:T0+o,k,vel:h?vel*(1-Math.random()*h*.35):vel,len});",5)
+    R("if(acc)hits.push('ac');","if(this.rep)for(const k in this.rep){if(hits.includes(k))continue;const rr=this.rep[k];if(rr===2&&i%2)continue;const nn=rr===4?2:1;for(let q=0;q<nn;q++)this.enq(k,.82,T0+Math.round(q*this.left/nn),this.left/nn);hits.push(k);}\n    if(acc)hits.push('ac');",5)
+    R("else if(m.t==='lens')this.lens=m.v;","else if(m.t==='lens')this.lens=m.v;\n    else if(m.t==='rep'){this.rep=this.rep||{};if(m.on)this.rep[m.ins]=m.rate||1;else delete this.rep[m.ins];}",6)
+    R("pitch(s){const m=36+s.n+(s.up?12:0)-(s.down?12:0)+(this.p.tune-.5)*24;","pitch(s){const m=36+s.n+(s.up?12:0)-(s.down?12:0)+(this.p.tune-.5)*24+(this.p.tr||0);",1)
+    R("const T0=this.nextT;this.left=","const T0=this.nextT;if(i===0)this.barT=T0;this.left=",6)
+    return t
+t=_post(t)
+open(os.path.join(WEB,'s69-artifact.html'),'w').write(t)
+js=re.search(r'<script>(.*)</script>',t,re.S).group(1);open(os.path.join(ROOT,'build','s69.js'),'w').write(js)
+# standalone app
+old=open(os.path.join(WEB,'index.html')).read()
+head=old[:old.index('<title>')];i=t.index('<div class="wrap">')
+tail=old[old.index("\n<script>\nif('serviceWorker'"):]
+open(os.path.join(WEB,'index.html'),'w').write(head+t[:i]+'</head>\n<body>\n'+t[i:].rstrip()+tail)
+print('built')

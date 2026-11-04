@@ -1,0 +1,44 @@
+SÅ INSTALLERAR DU S69 PÅ DIN MAC
+================================
+
+Kräver en Mac med Apple-chip (M1, M2, M3, M4 …).
+
+Om Macen säger att ”S69 är skadat och kan inte öppnas” eller att
+den inte kan öppna programmet: appen är INTE trasig. Macen spärrar
+program som laddats ner från internet och inte kommer från App Store.
+Tryck på ”Avbryt” (inte ”Flytta till papperskorgen”) och gör så här
+en gång:
+
+1. Dra S69 (programmet i den här mappen) till mappen Program
+   (Applications) i Finder.
+
+2. Öppna Terminal:
+   tryck Cmd + mellanslag, skriv Terminal och tryck Enter.
+
+3. Kopiera raden nedan, klistra in den i Terminal och tryck Enter:
+
+   xattr -cr /Applications/S69.app
+
+   Det händer ingenting synligt, och det är som det ska.
+
+4. Stäng Terminal och öppna S69 från Program som vanligt.
+
+Klart! Raden tar bara bort nedladdningsspärren på just S69 och
+ändrar inget annat på datorn. Du behöver bara göra det en gång.
+
+
+OM DET STÅR ”APPLE KAN INTE KONTROLLERA …” I STÄLLET
+---------------------------------------------------
+Öppna Systeminställningar → Integritet och säkerhet, scrolla ner och
+tryck på ”Öppna ändå” vid S69. Fungerar inte det, använd stegen ovan.
+
+
+BRA ATT VETA
+------------
+• Manualen ligger i samma mapp: ”S69 – manual.pdf”.
+• Projekt och ljud sparas i appen på den här datorn. Använd ”dela”
+  eller ”exportera” i appen för att flytta ett projekt.
+• MIDI-controllers fungerar i Mac-appen (koppla in med USB och tryck
+  på ”anslut midi” under mixern).
+• Spela via AirPlay: välj högtalaren i Kontrollcenter i menyraden
+  (Ljud → välj högtalare).
