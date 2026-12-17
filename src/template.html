@@ -468,6 +468,11 @@ body.mlearn .dial.mpick{outline-style:solid;outline-width:3px}
 }
 @media (max-width:380px){.device{padding:18px 12px 14px}.dial{width:54px;height:54px}}
 @media (prefers-reduced-motion:reduce){.pad:active,.play:active{transform:none}}
+.kbrow{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:8px 0 2px}
+.kbrow .seg button{min-width:0;padding:0 10px}
+.kbhit{font:600 12px/1 ui-monospace,Menlo,monospace;color:var(--acc,#ff6a2b);min-width:70px;opacity:0;transition:opacity .25s}
+.kbhit.on{opacity:1;transition:none}
+.kbhelp{font-size:12px;opacity:.65;flex-basis:100%}
 </style>
 
 <div class="wrap">
@@ -543,6 +548,7 @@ body.mlearn .dial.mpick{outline-style:solid;outline-width:3px}
     <button class="tab" role="tab" id="tabK" aria-controls="panK"><span class="led"></span><b>pad</b><small>kaos</small></button>
     <button class="tab" role="tab" id="tabC" aria-controls="panC"><span class="led"></span><b>komp</b><small>dynamik</small></button>
   </div>
+  <div class="kbrow" id="kbRow"><span class="plab">datorns tangentbord spelar</span><div class="seg" role="group" aria-label="Vad datorns tangentbord spelar" id="kbSeg"><button data-k="">fliken</button><button data-k="d">909</button><button data-k="r">808</button><button data-k="l">linn</button><button data-k="p">sp-1200</button><button data-k="s">sampler</button></div><span class="kbhit" id="kbHit" aria-live="off"></span><span class="kbhelp" id="kbHelp"></span></div>
 
   <div class="knobrow mix6" id="globals" aria-label="Mixer"></div>
   <section class="groove" aria-label="Swing per instrument">
@@ -678,7 +684,7 @@ body.mlearn .dial.mpick{outline-style:solid;outline-width:3px}
     </section>
   </div>
 </div>
-  <p class="help">Bas, 909, 808, Linn och mono delar tempo och swing och startar på samma sampel, så de går alltid i takt. Mixern överst styr nivån för varje instrument, och trumtajming flyttar alla trummor upp till 40 ms före eller efter basen och mono. Varje trumljud och sampler-pad har dessutom en egen tajming-ratt (±30 ms), så du kan lägga till exempel klappen lite efter eller virveln lite före. Under swing per instrument ger du varje instrument egen swing. För Logic och andra DAW:ar finns exportera stems (en WAV per instrument) och exportera MIDI-fil under hantera, val av ljudutgång, samt MIDI-synk där Logic styr tempo och start. Nytt: exportera ljud som WAV under hantera, villkor (1:2, 1:4, fill) och styrka per steg, fill-knapp (tangent B), note repeat, humanize i mixern, flytta, vänd och euklidiska rytmer per spår, kopiera spår, egna kit och ljud, tap tempo, inräkning, tonart och transponering, MIDI ut och live-effekter (repeat och tape stop) på pad-fliken. På trumflikarna finns TAP: tryck i takt medan musiken går, eller tangenten T, så slås det valda ljudet in på närmaste steg. Sudda tar bort i stället. Med arrangemang vid sekvenserna bygger du en låt av delar som intro, groove, break och outro, var och en med egen sekvens, längd och tystade instrument. Under mapp i samplern finns inbyggda ljud: röster, percussion, atmosfärer, instrument och effekter. Ångra och gör om med pilarna vid projektet eller Cmd/Ctrl+Z. Trumspår, bas, M1 och Juno kan vara upp till 32 steg, och med rulle delar du ett trumsteg i 2, 3 eller 4 snabba slag för hihat-rolls och ghost notes. Under kanaleffekter får varje instrument filter med resonans, drive, reverb och eko, och mix-raden påverkar hela mixen. M1 är en klon av Korg M1 för ackord: Piano, Organ 2, Strings, Universe med flera. Juno är en Juno-106 med såg och puls, PWM, sub, brus, högpassfilter, resonant filter, LFO och dess klassiska chorus I och II. Båda spelar ackord eller enstaka toner, har arpeggiator och egna mönster. Välj ackordtyp och tryck på en tangent, så hamnar ackordet på valt steg. SP-1200 är en klon av E-mu-klassikern: allt spelas i 12 bit och 26 kHz med samma grusiga tonhöjdsändring som originalet. Dra in egna ljud på padsen eller ladda dem från mappen, så får de samma karaktär. Under rörelser spelar du in hur du vrider på rattar eller drar på effektplattan medan musiken går, och rörelsen loopar sedan i takt i 1, 2, 4 eller 8 takter. Med M och S under mixerrattarna tystar du ett instrument eller spelar det solo (skift-klick för flera solo). På trumspåren kan du ge varje ljud egen längd, så att till exempel en percussion på 12 steg glider mot en kick på 16, och med sannolikhet väljer du hur ofta ett steg ska spelas. Rensa allt vid sekvenserna tömmer hela projektet. Under midi-controller kopplar du in en USB-klaviatur eller padkontroller: tangenterna spelar instrumenten, och med lär in ratt styr controllerns rattar vilken ratt som helst i S69. MIDI fungerar i Chrome, Edge och Mac-appen, men inte i Safari eller på iPhone. Accent ställer du in på AC-knappen i respektive trummaskin. Acid-basen och monosynten spelar du med tangenterna A–K som ett piano (svarta tangenter på W, E, T, Y, U). Z och X byter oktav, och Shift ger accent. I läget sätt steg skrivs tonerna in i sequencern medan du spelar. Bind håller tonen in i nästa steg och glider dit. Byt mellan flikarna medan det spelar, och lysdioden på fliken blinkar när instrumentet spelar. Ekot är ett bandeko med tre spelhuvuden. Vrid upp intensity mot max så självsvänger det, och vrid på rate medan det spelar så glider tonhöjden som på ett riktigt band. Varje projekt har åtta sekvenser. Tryck på en siffra för att byta, så sker bytet på nästa takt om det spelar. Med ”kopiera” kopierar du sekvensen du står på till en annan, och med ”kedja” spelas flera sekvenser i följd som en låt. Under ”projekt” sparar du låtar och öppnar dem igen, och med ”dela” får du en länk som du kan skicka till andra. Med ”hantera” kan du döpa om, kopiera, ta bort och flytta projekt mellan enheter. På fliken pad drar du fingret över plattan för att lägga effekter på hela mixen eller på de instrument du väljer under ”styr”. Med hold ligger effekten kvar när du släpper. På sampler-, 909-, 808- och Linn-flikarna spelar du padsen med tangenterna 1–4, Q–R, A–F och Z–V. Fliken sampler laddar ett eget ljud eller spelar in med mikrofonen, och allt sparas i mappen så att du kan använda det igen som du chopar i upp till 16 delar på 4×4 pads, med tempo-synk så att loopar följer tempot. Fliken komp har en kompressor med färdiga lägen, och med sidokedjan kan bastrumman få resten av mixen att pumpa. Med REC-knappen bredvid play spelar du in live: allt du spelar läggs i mönstren medan det går, rättat till valt rutnät (1/4, 1/8 eller 1/16), med klick, kvantisering i efterhand och ångra. Mellanslag startar och stoppar. Ljudet hörs även när iPhone står på ljudlöst, och med AirPlay-knappen väljer du högtalare.</p>
+  <p class="help">Bas, 909, 808, Linn och mono delar tempo och swing och startar på samma sampel, så de går alltid i takt. Mixern överst styr nivån för varje instrument, och trumtajming flyttar alla trummor upp till 40 ms före eller efter basen och mono. Varje trumljud och sampler-pad har dessutom en egen tajming-ratt (±30 ms), så du kan lägga till exempel klappen lite efter eller virveln lite före. Under swing per instrument ger du varje instrument egen swing. För Logic och andra DAW:ar finns exportera stems (en WAV per instrument) och exportera MIDI-fil under hantera, val av ljudutgång, samt MIDI-synk där Logic styr tempo och start. Nytt: exportera ljud som WAV under hantera, villkor (1:2, 1:4, fill) och styrka per steg, fill-knapp (tangent B), note repeat, humanize i mixern, flytta, vänd och euklidiska rytmer per spår, kopiera spår, egna kit och ljud, tap tempo, inräkning, tonart och transponering, MIDI ut och live-effekter (repeat och tape stop) på pad-fliken. På trumflikarna finns TAP: tryck i takt medan musiken går, eller tangenten T, så slås det valda ljudet in på närmaste steg. Sudda tar bort i stället. Med arrangemang vid sekvenserna bygger du en låt av delar som intro, groove, break och outro, var och en med egen sekvens, längd och tystade instrument. Under mapp i samplern finns inbyggda ljud: röster, percussion, atmosfärer, instrument och effekter. Ångra och gör om med pilarna vid projektet eller Cmd/Ctrl+Z. Trumspår, bas, M1 och Juno kan vara upp till 32 steg, och med rulle delar du ett trumsteg i 2, 3 eller 4 snabba slag för hihat-rolls och ghost notes. Under kanaleffekter får varje instrument filter med resonans, drive, reverb och eko, och mix-raden påverkar hela mixen. M1 är en klon av Korg M1 för ackord: Piano, Organ 2, Strings, Universe med flera. Juno är en Juno-106 med såg och puls, PWM, sub, brus, högpassfilter, resonant filter, LFO och dess klassiska chorus I och II. Båda spelar ackord eller enstaka toner, har arpeggiator och egna mönster. Välj ackordtyp och tryck på en tangent, så hamnar ackordet på valt steg. SP-1200 är en klon av E-mu-klassikern: allt spelas i 12 bit och 26 kHz med samma grusiga tonhöjdsändring som originalet. Dra in egna ljud på padsen eller ladda dem från mappen, så får de samma karaktär. Under rörelser spelar du in hur du vrider på rattar eller drar på effektplattan medan musiken går, och rörelsen loopar sedan i takt i 1, 2, 4 eller 8 takter. Med M och S under mixerrattarna tystar du ett instrument eller spelar det solo (skift-klick för flera solo). På trumspåren kan du ge varje ljud egen längd, så att till exempel en percussion på 12 steg glider mot en kick på 16, och med sannolikhet väljer du hur ofta ett steg ska spelas. Rensa allt vid sekvenserna tömmer hela projektet. Under midi-controller kopplar du in en USB-klaviatur eller padkontroller: tangenterna spelar instrumenten, och med lär in ratt styr controllerns rattar vilken ratt som helst i S69. MIDI fungerar i Chrome, Edge och Mac-appen, men inte i Safari eller på iPhone. Accent ställer du in på AC-knappen i respektive trummaskin. Acid-basen och monosynten spelar du med tangenterna A–K som ett piano (svarta tangenter på W, E, T, Y, U). Z och X byter oktav, och Shift ger accent. I läget sätt steg skrivs tonerna in i sequencern medan du spelar. Bind håller tonen in i nästa steg och glider dit. Byt mellan flikarna medan det spelar, och lysdioden på fliken blinkar när instrumentet spelar. Ekot är ett bandeko med tre spelhuvuden. Vrid upp intensity mot max så självsvänger det, och vrid på rate medan det spelar så glider tonhöjden som på ett riktigt band. Varje projekt har åtta sekvenser. Tryck på en siffra för att byta, så sker bytet på nästa takt om det spelar. Med ”kopiera” kopierar du sekvensen du står på till en annan, och med ”kedja” spelas flera sekvenser i följd som en låt. Under ”projekt” sparar du låtar och öppnar dem igen, och med ”dela” får du en länk som du kan skicka till andra. Med ”hantera” kan du döpa om, kopiera, ta bort och flytta projekt mellan enheter. På fliken pad drar du fingret över plattan för att lägga effekter på hela mixen eller på de instrument du väljer under ”styr”. Med hold ligger effekten kvar när du släpper. På sampler-, 909-, 808- och Linn-flikarna spelar du padsen med tangenterna 1–4, Q–R, A–F och Z–V. Under flikarna väljer du vad datorns tangentbord spelar: välj till exempel 909 så spelar tangenterna 909:an oavsett vilken flik du står på, även när du skruvar på basen eller mixern. Fliken sampler laddar ett eget ljud eller spelar in med mikrofonen, och allt sparas i mappen så att du kan använda det igen som du chopar i upp till 16 delar på 4×4 pads, med tempo-synk så att loopar följer tempot. Fliken komp har en kompressor med färdiga lägen, och med sidokedjan kan bastrumman få resten av mixen att pumpa. Med REC-knappen bredvid play spelar du in live: allt du spelar läggs i mönstren medan det går, rättat till valt rutnät (1/4, 1/8 eller 1/16), med klick, kvantisering i efterhand och ångra. Mellanslag startar och stoppar. Ljudet hörs även när iPhone står på ljudlöst, och med AirPlay-knappen väljer du högtalare.</p>
 </div>
 
 <script>
@@ -1834,7 +1840,7 @@ function renderMute(){const eff=effMute();
     const t=$('tab'+key.toUpperCase());if(t)t.classList.toggle('muted',!!(eff&bit));k.classList.toggle('cur',S.tab===key);});}
 
 /* flikar */
-function setTab(t){if(typeof PUI!=='undefined'&&S.tab!==t&&(S.tab==='h'||S.tab==='y'))PUI[S.tab].allOff();S.tab=t;if(typeof renderMute==='function')renderMute();if(t!=='m'&&typeof allOff==='function')allOff();if(t!=='a'&&typeof aAllOff==='function')aAllOff();['a','d','r','l','p','m','h','y','s','e','k','c'].forEach(k=>{$('pan'+k.toUpperCase()).hidden=t!==k;$('tab'+k.toUpperCase()).setAttribute('aria-selected',t===k);});persist();}
+function setTab(t){if('drlps'.includes(t))window.lastDrumTab=t;if(typeof kbRen==='function')setTimeout(kbRen);if(typeof PUI!=='undefined'&&S.tab!==t&&(S.tab==='h'||S.tab==='y'))PUI[S.tab].allOff();S.tab=t;if(typeof renderMute==='function')renderMute();if(t!=='m'&&typeof allOff==='function')allOff();if(t!=='a'&&typeof aAllOff==='function')aAllOff();['a','d','r','l','p','m','h','y','s','e','k','c'].forEach(k=>{$('pan'+k.toUpperCase()).hidden=t!==k;$('tab'+k.toUpperCase()).setAttribute('aria-selected',t===k);});persist();}
 $('tabA').onclick=()=>setTab('a');$('tabH').onclick=()=>setTab('h');$('tabY').onclick=()=>setTab('y');$('tabP').onclick=()=>setTab('p');$('tabD').onclick=()=>setTab('d');$('tabR').onclick=()=>setTab('r');$('tabM').onclick=()=>setTab('m');$('tabS').onclick=()=>setTab('s');$('tabC').onclick=()=>setTab('c');$('tabK').onclick=()=>setTab('k');$('tabL').onclick=()=>setTab('l');$('tabE').onclick=()=>setTab('e');
 
 /* ---------- Bas ---------- */
@@ -3049,7 +3055,7 @@ const synHeld=new Map();
 function octShift(tab,d){if(tab==='a'){aAllOff();S.a.koct=Math.max(-1,Math.min(2,(S.a.koct|0)+d));renderEditor();}else{allOff();S.m.koct=Math.max(-2,Math.min(2,(S.m.koct|0)+d));renderMEditor();}persist();$('msg').hidden=true;}
 function mWrite(v){v=snapN(v);const s=S.m.pat[S.m.sel],t=stepFromV(v);s.on=true;s.n=t.n;s.up=t.up;s.down=t.down;if($('m_auto').checked)S.m.sel=(S.m.sel+1)%16;markMCustom();mChanged();}
 document.addEventListener('keydown',async e=>{
-  const tab=S.tab;if(tab!=='a'&&tab!=='m')return;
+  const tab=S.tab;if(tab!=='a'&&tab!=='m')return;if(kbLock())return;
   if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
   const t=e.target;if(t&&t.closest&&t.closest('input,select,textarea,[contenteditable]'))return;
   if(e.code==='KeyZ'||e.code==='KeyX'){e.preventDefault();octShift(tab,e.code==='KeyZ'?-1:1);return;}
@@ -3074,15 +3080,27 @@ const padOrder={};
 Object.entries(DM).forEach(([k,dm])=>{const ids=dm.M.INS.map(i=>i.id).filter(id=>id!=='ac').slice(0,16);padOrder[k]=ids;
   ids.forEach((id,i)=>{const el=dm.pads[id];if(!el)return;const kh=document.createElement('span');kh.className='kh';kh.textContent=PADKEYLAB[i];kh.setAttribute('aria-hidden','true');el.appendChild(kh);el.classList.add('hask');el.setAttribute('aria-keyshortcuts',PADKEYLAB[i]);});});
 const keyHeld=new Map();
+const KBN={d:'909',r:'808',l:'linn',p:'sp-1200',s:'sampler'};
+function kbGet(){try{const v=localStorage.getItem('sylt-kb')||'';return KBN[v]?v:'';}catch(e){return '';}}
+let kbMode=kbGet();
+function kbLock(){return !!kbMode;}
+/* vilket trumkit tangentbordet spelar just nu (null = syntarna har tangenterna) */
+function kbTarget(){if(kbMode)return kbMode;const t=S.tab;if(DM[t])return t;if('amhy'.includes(t))return null;return window.lastDrumTab&&DM[window.lastDrumTab]?window.lastDrumTab:'d';}
+function kbRen(){document.querySelectorAll('#kbSeg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===kbMode));
+  const k=kbTarget();$('kbHelp').textContent=k?('Tangenterna 1–4, Q–R, A–F och Z–V spelar '+KBN[k]+' · Shift = accent · T = slå in på närmaste steg · B = fill'+(kbMode&&'amhy'.includes(S.tab)?' · syntens tangenter är avstängda så länge trummorna är låsta':'')):'På den här fliken spelar tangenterna synten. Välj ett trumkit ovan för att spela trummor härifrån.';}
+document.querySelectorAll('#kbSeg button').forEach(b=>b.onclick=()=>{kbMode=b.dataset.k;try{localStorage.setItem('sylt-kb',kbMode);}catch(e){}if(typeof aAllOff==='function')aAllOff();if(typeof allOff==='function')allOff();kbRen();b.blur();});
+let kbHitT=0;
+function kbShow(k,id){const el=$('kbHit');const ins=DM[k].M.INS.find(i=>i.id===id);el.textContent='▸ '+KBN[k]+' '+((ins&&(ins.name||ins.lab||ins.id))||id).toString().toLowerCase();el.classList.add('on');clearTimeout(kbHitT);kbHitT=setTimeout(()=>el.classList.remove('on'),500);}
 document.addEventListener('keydown',e=>{
   if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
   const t=e.target;if(t&&t.closest&&t.closest('input,select,textarea,[contenteditable]'))return;
-  const tab=S.tab;if(!DM[tab])return;
+  const tab=kbTarget();if(!tab||!DM[tab])return;
   if(e.code==='KeyT'){e.preventDefault();DM[tab].M.tap(e.shiftKey?1.15:.85);return;}
   const i=PADKEYS.indexOf(e.code);if(i<0)return;
   const id=padOrder[tab][i];if(!id)return;
-  e.preventDefault();keyHeld.set(e.code,[tab,id]);DM[tab].press(id,e.shiftKey?1.15:.85);
-});
+  e.preventDefault();e.stopImmediatePropagation();keyHeld.set(e.code,[tab,id]);DM[tab].press(id,e.shiftKey?1.15:.85);if(S.tab!==tab)kbShow(tab,id);
+},true);
+kbRen();
 document.addEventListener('keyup',e=>{const h=keyHeld.get(e.code);if(!h)return;keyHeld.delete(e.code);DM[h[0]].release(h[1]);});
 window.addEventListener('blur',()=>{keyHeld.forEach(([tab,id])=>DM[tab].release(id));keyHeld.clear();});
 
@@ -3228,7 +3246,7 @@ function aMarkOne(k){if(!AUTO||!k.el.isConnected)return;const c=k.el.closest('.k
 function aMarks(){KNOBS_ALL.forEach(aMarkOne);}
 function aPos(){const c=stepClock.d;if(!playing||!c||c.c==null)return null;const stepMs=60000/S.bpm/4,lat=ctx?((ctx.outputLatency||0)+(ctx.baseLatency||0))*1000:0;return c.c+Math.max(0,Math.min(1.5,(performance.now()-c.t+lat)/stepMs));}
 function aLane(key,name,xy){let L=S.auto.find(l=>l.k===key);if(!L){const N=AUTO.len*64;L={k:key,n:name,len:AUTO.len,on:1,v:Array(N).fill(null)};if(xy)L.y=Array(N).fill(null);S.auto.push(L);if(S.auto.length>40)S.auto.shift();renderAuto();}return L;}
-function aWrite(L,p,vals){
+function autoWrite(L,p,vals){
   const N=L.v.length,idx=Math.floor(p*4)%N,li=AUTO.last[L.k],now=performance.now();
   const put=(i,a)=>{L.v[i]=a[0];if(L.y)L.y[i]=a[1];};
   if(li&&now-li.t<150){const d=(idx-li.i+N)%N;if(d>0&&d<48){for(let s2=1;s2<=d;s2++){const f=s2/d;put((li.i+s2)%N,vals.map((x,j)=>li.a[j]==null?x:r3(li.a[j]+(x-li.a[j])*f)));}}else put(idx,vals);}
@@ -3237,7 +3255,7 @@ function aWrite(L,p,vals){
 }
 function autoHook(k,v){
   if(!AUTO.arm||!playing||autoApplying)return;const p=aPos();if(p==null)return;
-  const L=aLane(aKey(k),aName(k));aWrite(L,p,[r3(v)]);aMarkOne(k);
+  const L=aLane(aKey(k),aName(k));autoWrite(L,p,[r3(v)]);aMarkOne(k);
 }
 function aApply(key,v){
   const m=/^([drlps])\.(\w+)\.(\w+)$/.exec(key);
@@ -3249,8 +3267,8 @@ function aFrame(){
   const p=aPos(),now=performance.now();
   if(p!=null){
     if(AUTO.arm){
-      if(kDrag){const L=aLane('kaoss','effektplattan',true);aWrite(L,p,[r3(S.k.x),r3(S.k.y)]);}
-      KNOBS_ALL.forEach(k=>{if(k.el._held&&k.el.isConnected){const L=aLane(aKey(k),aName(k));aWrite(L,p,[r3(k.get())]);aMarkOne(k);}});
+      if(kDrag){const L=aLane('kaoss','effektplattan',true);autoWrite(L,p,[r3(S.k.x),r3(S.k.y)]);}
+      KNOBS_ALL.forEach(k=>{if(k.el._held&&k.el.isConnected){const L=aLane(aKey(k),aName(k));autoWrite(L,p,[r3(k.get())]);aMarkOne(k);}});
     }
     autoApplying=true;
     try{for(const L of S.auto){
@@ -3394,7 +3412,7 @@ function polyUI(k){
 const PUI={h:polyUI('h'),y:polyUI('y')};
 const polyKeys=new Map();
 document.addEventListener('keydown',e=>{
-  const tab=S.tab;if(tab!=='h'&&tab!=='y')return;if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
+  const tab=S.tab;if(tab!=='h'&&tab!=='y')return;if(kbLock())return;if(e.repeat||e.metaKey||e.ctrlKey||e.altKey)return;
   const t=e.target;if(t&&t.closest&&t.closest('input,select,textarea,[contenteditable]'))return;
   if(e.code==='KeyZ'||e.code==='KeyX'){e.preventDefault();S[tab].ko=Math.max(-2,Math.min(2,(S[tab].ko|0)+(e.code==='KeyZ'?-1:1)));PUI[tab].ren();persist();return;}
   const n=NOTEKEYS[e.code];if(n==null)return;e.preventDefault();polyKeys.set(e.code,tab);PUI[tab].press(n+12,'k'+e.code);
@@ -3679,7 +3697,7 @@ let fillOn=false,fillLock=false;
 function setFill(on){fillOn=!!on;['d','r','l','p','s'].forEach(k=>send(k,{t:'g',v:{fill:fillOn?1:0}}));document.querySelectorAll('.fillb').forEach(b=>b.setAttribute('aria-pressed',fillOn));}
 document.querySelectorAll('.fillb').forEach(b=>{b.addEventListener('pointerdown',async e=>{e.preventDefault();await ensureAudio();if(e.shiftKey){fillLock=!fillLock;setFill(fillLock);return;}fillLock=false;setFill(true);});
   ['pointerup','pointerleave','pointercancel'].forEach(ev=>b.addEventListener(ev,()=>{if(!fillLock&&fillOn)setFill(false);}));});
-document.addEventListener('keydown',e=>{if(e.code!=='KeyB'||e.repeat||e.metaKey||e.ctrlKey||!DM[S.tab])return;const t=e.target;if(t&&t.closest&&t.closest('input,select,textarea'))return;e.preventDefault();fillLock=false;setFill(true);});
+document.addEventListener('keydown',e=>{if(e.code!=='KeyB'||e.repeat||e.metaKey||e.ctrlKey||!(typeof kbTarget==='function'?kbTarget():DM[S.tab]))return;const t=e.target;if(t&&t.closest&&t.closest('input,select,textarea'))return;e.preventDefault();fillLock=false;setFill(true);});
 document.addEventListener('keyup',e=>{if(e.code==='KeyB'&&fillOn&&!fillLock)setFill(false);});
 
 /* ---------- Exportera ljud (WAV) ---------- */
